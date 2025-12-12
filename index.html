@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La'Italia Pizzeria | Links</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Fredericka the Great (Title) & Architects Daughter (Text) -->
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Fredericka+the+Great&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Styles & Animations */
+        body {
+            font-family: 'Architects Daughter', cursive; /* Chalk handwriting style */
+            background-color: #2b2b2b;
+            color: #f0f0f0;
+            /* Chalkboard texture background */
+            background-image: url('https://images.unsplash.com/photo-1583095117942-88bc11b92c81?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .brand-font {
+            font-family: 'Fredericka the Great', cursive; /* Sketchy chalk title */
+        }
+
+        /* Chalk Style Buttons */
+        .link-card {
+            background: rgba(255, 255, 255, 0.05); /* Very slight chalk dust fill */
+            color: #fff;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            /* Hand-drawn border effect using border-radius trick */
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+
+        .link-card:hover {
+            transform: translateY(-3px) scale(1.02) rotate(-1deg);
+            background: rgba(255, 255, 255, 0.15); /* Stronger dust on hover */
+            border-color: #fff;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Special highlight for the main CTA (Red Chalk style) */
+        .link-card.highlight {
+            background: rgba(211, 47, 47, 0.2); /* Red tint */
+            border-color: #ef5350; /* Red chalk border */
+            color: #ffcdd2;
+        }
+        
+        .link-card.highlight:hover {
+            background: rgba(211, 47, 47, 0.4);
+            border-color: #ff8a80;
+            color: #fff;
+        }
+
+        .profile-img {
+            /* Sketchy border for profile image */
+            border: 3px solid rgba(255,255,255,0.8);
+            padding: 5px;
+            background: transparent;
+            border-radius: 50% 40% 60% 50% / 50% 50% 60% 40%; /* Imperfect circle */
+        }
+
+        /* Custom Scrollbar to match dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #777;
+            border-radius: 4px;
+            border: 1px solid #333;
+        }
+
+        /* Text Shadow for "Chalk Glow" */
+        h1, p, span, i {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        /* Share Modal Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen py-12 px-4">
+
+    <!-- Share Button (Top Right) -->
+    <button onclick="sharePage()" class="absolute top-6 right-6 text-white hover:text-gray-300 transition-colors z-20 bg-black/30 p-2 rounded-full backdrop-blur-sm border border-white/30">
+        <i class="fas fa-share-alt text-xl"></i>
+    </button>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-md flex flex-col items-center z-10 space-y-6">
+        
+        <!-- Header / Profile Section -->
+        <header class="text-center flex flex-col items-center animate-fade-in">
+            <!-- Logo / Profile Picture -->
+            <div class="relative mb-4 group">
+                <img 
+                    src="https://play-lh.googleusercontent.com/EL3_Zx-0NXqHKBCkfCuNl1VA1OXr9i8es-MjBG2leh4P1rwAFWBsi-HSd8PtLvZhi4A" 
+                    alt="La'Italia Pizzeria Logo" 
+                    class="w-28 h-28 object-cover profile-img shadow-xl transition-transform duration-500 group-hover:rotate-6"
+                >
+                <!-- Verified Badge -->
+                <div class="absolute bottom-1 right-1 bg-blue-500 text-white text-xs rounded-full p-1 border border-white" title="Verificado">
+                    <i class="fas fa-check px-0.5"></i>
+                </div>
+            </div>
+
+            <!-- Title & Bio -->
+            <h1 class="text-4xl font-bold text-white mb-2 brand-font tracking-widest leading-tight">
+                LA'ITALIA <br> <span class="text-3xl">PIZZERIA</span>
+            </h1>
+            <p class="text-gray-300 text-lg font-medium">@laitaliapizzaria</p>
+            <p class="text-gray-200 mt-2 text-lg max-w-xs leading-relaxed opacity-90">
+                A nossa história não começa com pizza. Ela é a pizza.
+            </p>
+        </header>
+
+        <!-- Links Section -->
+        <div class="w-full flex flex-col space-y-5 animate-fade-in" style="animation-delay: 0.1s;">
+            
+            <!-- Link 1: Família La'Italia (Highlighted) -->
+            <a href="https://www.ifood.com.br/delivery/curitiba-pr/pizzaria-la-italia---santa-candida-entrega-gratis-rapida-santa-candida/6c314413-1fb3-45da-af9c-7a8ae9c9c5e5" target="_blank" class="link-card highlight flex items-center justify-between px-6 py-4 shadow-lg group cursor-pointer no-underline">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-users text-2xl group-hover:scale-110 transition-transform"></i>
+                    <span class="font-bold text-xl">Família La'Italia</span>
+                </div>
+                <i class="fas fa-chevron-right text-sm opacity-70"></i>
+            </a>
+
+            <!-- Link 2: Site Santa Cândida -->
+            <a href="https://deliverydireto.com.br/la-italia-pizzaria/santa-candida?dd=address-set&dd=from-brand&dd=menu" target="_blank" class="link-card flex items-center justify-between px-6 py-4 shadow-md group cursor-pointer no-underline">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-laptop text-red-400 text-2xl group-hover:scale-110 transition-transform"></i>
+                    <span class="font-semibold text-xl">Peça pelo site | Santa Cândida</span>
+                </div>
+                <i class="fas fa-chevron-right text-gray-400"></i>
+            </a>
+
+            <!-- Link 3: Site Cajuru -->
+            <a href="https://deliverydireto.com.br/la-italia-pizzaria/jardimamerica?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGn-NwWa47SHaXwjv1vmC5jJ2j9HMx-XtFiO9zGZJXxjx9C5pj21C6yjtNFXvI_aem_xP33PEBF_K6OjsNaSaRf3Q&dd=from-brand&dd=menu" target="_blank" class="link-card flex items-center justify-between px-6 py-4 shadow-md group cursor-pointer no-underline">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-laptop text-green-400 text-2xl group-hover:scale-110 transition-transform"></i>
+                    <span class="font-semibold text-xl">Peça pelo site | Cajuru</span>
+                </div>
+                <i class="fas fa-chevron-right text-gray-400"></i>
+            </a>
+
+             <!-- Link 5: Clube da Casa -->
+             <a href="https://play.google.com/store/apps/details?id=com.delivery.laItalia&hl=pt_BR" target="_blank" class="link-card flex items-center justify-between px-6 py-4 shadow-md group cursor-pointer no-underline">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-heart text-pink-300 text-2xl group-hover:scale-110 transition-transform"></i>
+                    <span class="font-semibold text-xl">Clube da Casa Italiana</span>
+                </div>
+                <i class="fas fa-chevron-right text-gray-400"></i>
+            </a>
+
+        </div>
+
+        <!-- Social Media Icons -->
+        <footer class="mt-10 flex flex-col items-center animate-fade-in" style="animation-delay: 0.2s;">
+            <div class="flex space-x-8 mb-6">
+                <a href="https://www.instagram.com/laitaliapizzaria/" target="_blank" class="text-3xl text-gray-300 hover:text-pink-400 transition-colors transform hover:scale-110 hover:rotate-6">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/laitaliapizzaria" target="_blank" class="text-3xl text-gray-300 hover:text-blue-400 transition-colors transform hover:scale-110 hover:-rotate-6">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="http://wa.me/41997412384" target="_blank" class="text-3xl text-gray-300 hover:text-green-400 transition-colors transform hover:scale-110 hover:rotate-6">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+            
+            <div class="text-xs text-gray-400 font-light tracking-wider opacity-60 font-sans">
+                &copy; 2025 La'Italia Pizzeria. Todos os direitos reservados.
+            </div>
+        </footer>
+    </main>
+
+    <!-- Custom JavaScript for Interactions -->
+    <script>
+        function sharePage() {
+            if (navigator.share) {
+                navigator.share({
+                    title: "La'Italia Pizzeria",
+                    text: "Confira os links da La'Italia Pizzeria: Santa Cândida, Cajuru e muito mais!",
+                    url: window.location.href,
+                })
+                .then(() => console.log('Compartilhado com sucesso'))
+                .catch((error) => console.log('Erro ao compartilhar', error));
+            } else {
+                // Fallback: Copy to clipboard
+                const tempInput = document.createElement("input");
+                tempInput.value = window.location.href;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+                
+                // Show a simple toast notification
+                const toast = document.createElement('div');
+                toast.textContent = "Link copiado!";
+                toast.style.fontFamily = "'Architects Daughter', cursive";
+                toast.style.position = 'fixed';
+                toast.style.bottom = '20px';
+                toast.style.left = '50%';
+                toast.style.transform = 'translateX(-50%)';
+                toast.style.backgroundColor = 'rgba(255,255,255,0.9)';
+                toast.style.color = '#333';
+                toast.style.padding = '10px 20px';
+                toast.style.borderRadius = '20px 5px 20px 5px';
+                toast.style.zIndex = '1000';
+                toast.style.boxShadow = '0 2px 10px rgba(0,0,0,0.2)';
+                
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transition = 'opacity 0.5s';
+                    setTimeout(() => toast.remove(), 500);
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
